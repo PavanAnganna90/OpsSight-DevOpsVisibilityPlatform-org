@@ -1,107 +1,109 @@
-#!/usr/bin/env python3
 """
-Simple FastAPI server to test OAuth endpoints without complex dependencies.
+Completely isolated FastAPI server for health checks and basic functionality.
+No imports from the app module to avoid dependency issues.
 """
 
-import os
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
+from datetime import datetime
+import os
 
-# Set up environment
-os.environ.update({
-    'DATABASE_URL': 'postgresql+asyncpg://opssight:opssight123@localhost:5432/opssight_dev',
-    'CORS_ORIGINS': 'http://localhost:3000',
-    'APP_NAME': 'OpsSight',
-    'APP_ENV': 'development',
-    'SECRET_KEY': 'local-development-secret-key-for-testing-only-must-be-at-least-32-chars',
-    'JWT_SECRET_KEY': 'local-development-secret-key-for-testing-only-must-be-at-least-32-chars',
-    'SECURITY_JWT_SECRET_KEY': 'local-development-secret-key-for-testing-only-must-be-at-least-32-chars',
-    'JWT_ALGORITHM': 'HS256',
-    'JWT_ACCESS_TOKEN_EXPIRE_MINUTES': '60',
-    'JWT_REFRESH_TOKEN_EXPIRE_DAYS': '7',
-    'CSRF_SECRET': 'local-csrf-secret-for-development-only',
-    'GITHUB_CLIENT_ID': 'dev-client-id',
-    'GITHUB_CLIENT_SECRET': 'dev-client-secret',
-    'GITHUB_CALLBACK_URL': 'http://localhost:3000/auth/github/callback',
-    'REDIS_URL': 'redis://localhost:6379/0',
-    'DEBUG': 'true',
-    'ENVIRONMENT': 'development'
-})
+# Create FastAPI instance
+app = FastAPI(
+    title="OpsSight Platform API (Simple)",
+    description="DevOps Platform API - Simple Health Check Version",
+    version="2.0.0"
+)
 
-app = FastAPI(title="OpsSight OAuth Test Server", version="1.0.0")
-
-# CORS middleware
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.get("/health")
-async def health():
-    return {"status": "healthy", "service": "OpsSight OAuth Test", "version": "1.0.0"}
-
-@app.get("/api/v1/auth/oauth/providers")
-async def oauth_providers():
-    """Test OAuth providers endpoint without authentication."""
+@app.get("/")
+async def root():
+    """Root endpoint"""
     return {
-        "providers": [
-            {
-                "provider": "github",
-                "name": "GitHub",
-                "configured": True,
-                "enabled": True,
-                "description": "GitHub OAuth 2.0 authentication"
-            },
-            {
-                "provider": "google", 
-                "name": "Google",
-                "configured": False,
-                "enabled": False,
-                "description": "Google OAuth 2.0 authentication (not configured)"
-            }
-        ],
-        "total_count": 2,
-        "enabled_count": 1
+        "message": "OpsSight Platform API - Simple Version",
+        "version": "2.0.0",
+        "status": "running",
+        "timestamp": datetime.utcnow().isoformat()
     }
 
-@app.get("/api/v1/auth/oauth/{provider}/health")
-async def oauth_provider_health(provider: str):
-    """Test OAuth provider health endpoint."""
-    if provider == "github":
-        return {
-            "provider": "github",
-            "status": "healthy",
-            "configured": True,
-            "auth_url": "https://github.com/login/oauth/authorize",
-            "message": "OAuth provider 'github' health check completed"
-        }
-    else:
-        return {
-            "provider": provider,
-            "status": "not_configured",
-            "configured": False,
-            "message": f"OAuth provider '{provider}' is not configured"
-        }
+@app.get("/health")
+async def health_check():
+    """Health check endpoint"""
+    return {
+        "status": "healthy",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": "2.0.0-simple",
+        "environment": os.getenv("ENVIRONMENT", "production")
+    }
 
-@app.get("/api/v1/auth/oauth/{provider}/authorize")
-async def oauth_authorize(provider: str, redirect_uri: str = None, state: str = None):
-    """Test OAuth authorization URL generation."""
-    if provider == "github":
-        auth_url = f"https://github.com/login/oauth/authorize?client_id=dev-client-id&redirect_uri={redirect_uri or 'http://localhost:3000/auth/callback'}&scope=user:email&state={state or 'test-state'}"
-        return {
-            "authorization_url": auth_url,
-            "provider": provider,
-            "state": state or "test-state"
+@app.get("/api/v1/health")
+async def api_health_check():
+    """API health check endpoint"""
+    return await health_check()
+
+@app.get("/api/v1/status")
+async def api_status():
+    """API status endpoint"""
+    return {
+        "api": "operational",
+        "database": "not connected (simple mode)",
+        "redis": "not connected (simple mode)",
+        "timestamp": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/metrics")
+async def get_metrics():
+    """Mock metrics endpoint for frontend"""
+    return {
+        "cpu_usage": 45.2,
+        "memory_usage": 67.8,
+        "disk_usage": 23.4,
+        "network_io": {"in": 1234567, "out": 987654},
+        "active_deployments": 8,
+        "pipeline_runs_today": 32,
+        "success_rate": 96.5,
+        "timestamp": datetime.utcnow().isoformat(),
+        "mode": "simple"
+    }
+
+@app.get("/api/v1/deployments")
+async def get_deployments():
+    """Mock deployments endpoint"""
+    return [
+        {
+            "id": "dep-001",
+            "name": "frontend-app",
+            "status": "running",
+            "environment": "production",
+            "version": "v1.2.3",
+            "updated_at": datetime.utcnow().isoformat()
+        },
+        {
+            "id": "dep-002", 
+            "name": "api-service",
+            "status": "running",
+            "environment": "production",
+            "version": "v2.0.0-simple",
+            "updated_at": datetime.utcnow().isoformat()
+        },
+        {
+            "id": "dep-003",
+            "name": "database-service",
+            "status": "running",
+            "environment": "production", 
+            "version": "v1.0.0",
+            "updated_at": datetime.utcnow().isoformat()
         }
-    else:
-        return {"error": f"Provider {provider} not configured"}
+    ]
 
 if __name__ == "__main__":
-    print("🚀 Starting OAuth test server...")
-    print("   OAuth endpoints will be publicly accessible")
-    print("   Testing: http://localhost:8000/api/v1/auth/oauth/providers")
+    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
