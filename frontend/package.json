@@ -147,7 +147,7 @@
     "@testing-library/react": "^14.0.0",
     "@testing-library/user-event": "^14.0.0",
     "@types/jest": "^29.5.0",
-    "@types/node": "^22.15.30",
+    "@types/node": "^24.10.1",
     "@types/react": "^19.1.7",
     "@types/react-dom": "^19.1.6",
     "@vitest/browser": "^3.2.2",
