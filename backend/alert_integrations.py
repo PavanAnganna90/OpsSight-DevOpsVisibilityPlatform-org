@@ -50,7 +50,7 @@ class SlackNotificationService:
     """Slack notification service"""
     
     def __init__(self, webhook_url: str = None, bot_token: str = None):
-        self.webhook_url = webhook_url or "***REMOVED***"
+        self.webhook_url = webhook_url or "https://example.com/webhooks/slack/demo"
         self.bot_token = bot_token
         self.logger = logging.getLogger(__name__)
         

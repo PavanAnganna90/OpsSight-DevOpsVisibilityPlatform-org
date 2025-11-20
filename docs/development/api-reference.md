@@ -960,7 +960,7 @@ GET /api/v1/webhooks
     {
       "id": "webhook_123",
       "name": "Slack Alerts",
-      "url": "***REMOVED***...",
+      "url": "https://example.com/hooks/slack/alerts",
       "events": ["alert.critical", "deployment.success"],
       "is_active": true,
       "created_at": "2024-01-01T00:00:00Z",

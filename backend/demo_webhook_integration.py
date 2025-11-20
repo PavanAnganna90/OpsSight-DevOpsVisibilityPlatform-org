@@ -44,7 +44,7 @@ class DemoWebhookNotificationService:
         print("\n1. Creating webhook endpoint...")
         webhook_data = {
             "name": "Production Alerts",
-            "url": "***REMOVED***",
+            "url": "https://example.com/webhooks/slack/example",
             "method": "POST",
             "headers": {"Content-Type": "application/json"},
             "enabled": True,

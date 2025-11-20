@@ -4,7 +4,7 @@
 global:
   resolve_timeout: 5m
   # Slack API URL - Replace with your actual webhook
-  slack_api_url: '***REMOVED***'
+  slack_api_url: 'https://example.com/hooks/slack/alerts'
   
   # SMTP configuration for email notifications
   smtp_smarthost: 'smtp.gmail.com:587'

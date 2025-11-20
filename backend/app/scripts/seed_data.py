@@ -174,7 +174,7 @@ class SeedDataGenerator:
                 "settings": {
                     "environments": ["development", "staging", "production"],
                     "notification_settings": {
-                        "slack_webhook": "***REMOVED***",
+                        "slack_webhook": "https://example.com/webhooks/devops-alerts",
                         "email_notifications": True,
                         "alert_threshold": "medium",
                     },
@@ -194,7 +194,7 @@ class SeedDataGenerator:
                 "settings": {
                     "environments": ["development", "production"],
                     "notification_settings": {
-                        "slack_webhook": "***REMOVED***",
+                        "slack_webhook": "https://example.com/webhooks/platform-alerts",
                         "email_notifications": False,
                         "alert_threshold": "high",
                     },

@@ -505,7 +505,7 @@ route:
 ```yaml
 - name: 'slack'
   slack_configs:
-  - api_url: '***REMOVED***...'
+  - api_url: 'https://example.com/hooks/slack/alerts'
     channel: '#alerts'
     title: 'OpsSight Alert'
     text: '{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}'

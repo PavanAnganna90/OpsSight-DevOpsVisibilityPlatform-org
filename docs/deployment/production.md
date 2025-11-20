@@ -567,7 +567,7 @@ route:
 receivers:
 - name: 'web.hook'
   slack_configs:
-  - api_url: '***REMOVED***'
+  - api_url: 'https://example.com/hooks/slack/alerts'
     channel: '#alerts'
 
 - name: 'critical-alerts'
@@ -579,12 +579,12 @@ receivers:
       Severity: {{ .CommonLabels.severity }}
       Description: {{ .CommonAnnotations.description }}
   slack_configs:
-  - api_url: '***REMOVED***'
+  - api_url: 'https://example.com/hooks/slack/ops'
     channel: '#critical-alerts'
 
 - name: 'warning-alerts'
   slack_configs:
-  - api_url: '***REMOVED***'
+  - api_url: 'https://example.com/hooks/slack/security'
     channel: '#warnings'
 ```
 

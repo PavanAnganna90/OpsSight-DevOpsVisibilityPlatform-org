@@ -150,7 +150,7 @@ PROMETHEUS_URL=http://prometheus:9090
 ENABLE_METRICS=true
 
 # Alerting
-SLACK_WEBHOOK_URL=***REMOVED***
+SLACK_WEBHOOK_URL=https://example.com/hooks/slack/webhook
 PAGERDUTY_SERVICE_KEY=your-pagerduty-service-key
 ```
 

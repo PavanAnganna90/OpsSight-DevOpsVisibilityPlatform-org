@@ -13,7 +13,7 @@ Your AlertManager is currently running with placeholder configurations. Here's h
 4. Go to "Incoming Webhooks" → Enable webhooks
 5. Click "Add New Webhook to Workspace"
 6. Select the channel (e.g., #alerts) and authorize
-7. Copy the webhook URL (looks like: `***REMOVED***`)
+7. Copy the webhook URL (looks like: `https://example.com/hooks/slack/webhook`)
 
 ### Step 2: Update Configuration
 Replace the `slack_api_url` in `/monitoring/alertmanager/working-config.yml` with your actual webhook URL.

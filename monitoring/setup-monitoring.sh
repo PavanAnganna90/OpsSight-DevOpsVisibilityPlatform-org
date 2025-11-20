@@ -450,7 +450,7 @@ receivers:
           {{ end }}
     
     slack_configs:
-      - api_url: '***REMOVED***'
+      - api_url: 'https://example.com/hooks/slack/monitoring'
         channel: '#alerts-critical'
         title: '🚨 Critical Alert'
         text: |
@@ -473,7 +473,7 @@ receivers:
           {{ end }}
     
     slack_configs:
-      - api_url: '***REMOVED***'
+      - api_url: 'https://example.com/hooks/slack/security'
         channel: '#security-alerts'
         title: '🔒 Security Alert'
         text: |
@@ -489,7 +489,7 @@ receivers:
         subject: '📊 Business Alert: {{ .GroupLabels.alertname }}'
     
     slack_configs:
-      - api_url: '***REMOVED***'
+      - api_url: 'https://example.com/hooks/slack/product'
         channel: '#product-alerts'
         title: '📊 Business Metrics Alert'
 
@@ -499,7 +499,7 @@ receivers:
         subject: '🖥️ Infrastructure Alert: {{ .GroupLabels.alertname }}'
     
     slack_configs:
-      - api_url: '***REMOVED***'
+      - api_url: 'https://example.com/hooks/slack/infra'
         channel: '#infrastructure'
         title: '🖥️ Infrastructure Alert'
 

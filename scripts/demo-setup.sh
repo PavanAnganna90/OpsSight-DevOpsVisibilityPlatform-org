@@ -125,7 +125,7 @@ NEXT_PUBLIC_GITHUB_CLIENT_ID=demo_github_client_id
 # ============================================================================
 # Slack Integration (Demo)
 SLACK_BOT_TOKEN=xoxb-demo-token
-SLACK_WEBHOOK_URL=***REMOVED***
+SLACK_WEBHOOK_URL=https://example.com/webhooks/slack/demo
 SLACK_CLIENT_ID=demo_slack_client_id
 SLACK_CLIENT_SECRET=demo_slack_client_secret
 

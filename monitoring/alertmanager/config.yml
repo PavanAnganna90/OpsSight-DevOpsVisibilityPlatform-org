@@ -2,7 +2,7 @@
 # Reason: Define default behavior for all alerts
 global:
   resolve_timeout: 5m
-  slack_api_url: '***REMOVED***'  # Replace with actual webhook
+  slack_api_url: 'https://example.com/hooks/slack/alerts'  # Replace with actual webhook
 
 # The root route on which all other route trees are based
 # Reason: Define the default routing tree for alerts

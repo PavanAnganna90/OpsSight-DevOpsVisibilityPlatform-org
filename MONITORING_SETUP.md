@@ -163,7 +163,7 @@ receivers:
         
   - name: 'slack-alerts'
     slack_configs:
-      - api_url: '***REMOVED***'
+      - api_url: 'https://example.com/hooks/slack/monitoring'
         channel: '#alerts'
         title: 'OpsSight Alert'
         text: '{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}'

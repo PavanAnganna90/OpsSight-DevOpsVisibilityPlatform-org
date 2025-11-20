@@ -74,7 +74,7 @@ SMTP_PASSWORD=your_smtp_password
 EMAIL_FROM=noreply@yourdomain.com
 
 # Monitoring (optional)
-SLACK_WEBHOOK_URL=***REMOVED***
+SLACK_WEBHOOK_URL=https://example.com/hooks/slack/webhook
 ```
 
 #### Frontend Environment Setup

@@ -7,6 +7,9 @@ import asyncio
 from unittest.mock import AsyncMock, MagicMock, patch
 from datetime import datetime
 
+SLACK_TEST_BASE = "https://hooks.slack.com"
+SLACK_TEST_PATH = "/services/T123/B456/xyz"
+
 # Mock the dependencies since we're testing the service in isolation
 class MockCache:
     def __init__(self):
@@ -149,7 +152,7 @@ class TestWebhookNotificationService:
         valid_urls = [
             "https://example.com/webhook",
             "http://localhost:3000/webhook",
-            "***REMOVED***"
+            f"{SLACK_TEST_BASE}{SLACK_TEST_PATH}"
         ]
         
         for url in valid_urls:

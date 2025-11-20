@@ -443,7 +443,7 @@ class ComprehensiveSeedDataGenerator:
                     "notification_channels": ["slack", "email"],
                     "default_environment": "production",
                     "auto_approval_threshold": "medium",
-                    "slack_webhook": "***REMOVED***",
+                    "slack_webhook": "https://example.com/webhooks/platform-engineering",
                 },
             },
             {
@@ -455,7 +455,7 @@ class ComprehensiveSeedDataGenerator:
                     "notification_channels": ["slack"],
                     "default_environment": "staging",
                     "auto_approval_threshold": "high",
-                    "slack_webhook": "***REMOVED***",
+                    "slack_webhook": "https://example.com/webhooks/devops-automation",
                 },
             },
             {
@@ -553,7 +553,7 @@ class ComprehensiveSeedDataGenerator:
                 "settings": {
                     "environments": ["development", "staging", "production"],
                     "notification_settings": {
-                        "slack_webhook": "***REMOVED***",
+                        "slack_webhook": "https://example.com/webhooks/ecommerce-alerts",
                         "email_notifications": True,
                         "alert_threshold": "medium",
                     },
@@ -583,7 +583,7 @@ class ComprehensiveSeedDataGenerator:
                 "settings": {
                     "environments": ["development", "production"],
                     "notification_settings": {
-                        "slack_webhook": "***REMOVED***",
+                        "slack_webhook": "https://example.com/webhooks/analytics-alerts",
                         "email_notifications": False,
                         "alert_threshold": "high",
                     },
