@@ -147,7 +147,7 @@ async def sample_team(async_db_session_factory):
             settings={
                 "notification_channels": ["slack", "email"],
                 "default_approvers": 2,
-                "slack_webhook": "***REMOVED***",
+                "slack_webhook": "https://example.com/webhooks/test",
             },
         )
         session.add(team)
@@ -168,7 +168,7 @@ async def sample_project(async_db_session_factory, sample_team):
             settings={
                 "environments": ["development", "staging", "production"],
                 "notification_settings": {
-                    "slack_webhook": "***REMOVED***",
+                    "slack_webhook": "https://example.com/webhooks/test",
                     "email_notifications": True,
                 },
                 "deployment_settings": {

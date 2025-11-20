@@ -7,7 +7,8 @@ import asyncio
 from unittest.mock import AsyncMock, MagicMock, patch
 from datetime import datetime
 
-SLACK_TEST_BASE = "https://hooks.slack.com"
+SLACK_TEST_DOMAIN = "hooks.slack.com"
+SLACK_TEST_BASE = f"https://{SLACK_TEST_DOMAIN}"
 SLACK_TEST_PATH = "/services/T123/B456/xyz"
 
 # Mock the dependencies since we're testing the service in isolation

@@ -192,7 +192,7 @@ class TestSlackService:
         """Create a Slack service instance for testing."""
         with patch("app.services.slack_service.settings") as mock_settings:
             mock_settings.SLACK_BOT_TOKEN = "xoxb-test-token"
-            mock_settings.SLACK_WEBHOOK_URL = "***REMOVED***"
+            mock_settings.SLACK_WEBHOOK_URL = "https://example.com/webhooks/test"
             mock_settings.SLACK_CLIENT_ID = "test-client-id"
             mock_settings.SLACK_CLIENT_SECRET = "test-client-secret"
             mock_settings.PROJECT_NAME = "OpsSight"

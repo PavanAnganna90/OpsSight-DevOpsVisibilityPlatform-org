@@ -116,7 +116,7 @@ class TestProjectModel:
             settings={
                 "environments": ["dev", "staging", "prod"],
                 "notification_settings": {
-                    "slack_webhook": "***REMOVED***"
+                    "slack_webhook": "https://example.com/webhooks/test"
                 },
             },
         )

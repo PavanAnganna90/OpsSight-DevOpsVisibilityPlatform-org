@@ -17,7 +17,8 @@ from app.utils.url_validator import (
 )
 from pydantic import BaseModel, ValidationError
 
-SLACK_BASE = "https://hooks.slack.com"
+SLACK_DOMAIN = "hooks.slack.com"
+SLACK_BASE = f"https://{SLACK_DOMAIN}"
 SLACK_SAMPLE_PATH = "/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
 
 
@@ -200,7 +201,7 @@ class TestURLValidator:
 
         # Invalid Slack webhook URLs
         invalid_slack_urls = [
-            f"http://hooks.slack.com{SLACK_SAMPLE_PATH}",  # HTTP
+            f"http://{SLACK_DOMAIN}{SLACK_SAMPLE_PATH}",  # HTTP
             f"https://wrong.slack.com{SLACK_SAMPLE_PATH}",  # Wrong domain
             f"{SLACK_BASE}/wrong/T00/B00/XXX",  # Wrong path
         ]

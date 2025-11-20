@@ -142,7 +142,7 @@ export GITHUB_WEBHOOK_SECRET="your-webhook-secret"
   "GITHUB_WEBHOOK_SECRET": "webhook-verification-secret",
   "DATABASE_URL": "postgresql://user:pass@host:port/db",
   "SLACK_BOT_TOKEN": "xoxb-slack-bot-token",
-  "SLACK_WEBHOOK_URL": "***REMOVED***"
+  "SLACK_WEBHOOK_URL": "https://example.com/webhooks/alerts"
 }
 ```
 
